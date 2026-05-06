@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Grace Life Community Church in Edgewood, Maryland exists to share the love and grace of Jesus Christ and help people grow in their faith."
+  />
+  <title>Grace Life Community Church | Edgewood, Maryland</title>
+
+  <!-- Google Fonts: swap these if your church already uses a brand font. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================
+       Grace Life Community Church
+       Single-file website styles
+       Edit colors, spacing, and section copy here.
+       ========================================================= */
+
+    :root {
+      --bg: #fbfaf7;
+      --paper: #ffffff;
+      --soft: #f3efe7;
+      --soft-2: #eef5f3;
+      --ink: #202833;
+      --muted: #5d6873;
+      --deep: #123d4a;
+      --deep-2: #0f2f39;
+      --gold: #b88932;
+      --gold-soft: #f0dfbd;
+      --line: #ded8cd;
+      --shadow: 0 18px 40px rgba(32, 40, 51, 0.12);
+      --shadow-soft: 0 10px 26px rgba(32, 40, 51, 0.08);
+      --radius: 8px;
+      --max: 1180px;
+      --nav-height: 76px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.12;
+    }
+
+    h1,
+    h2 {
+      font-family: "Lora", Georgia, serif;
+      font-weight: 700;
+    }
+
+    h1 {
+      max-width: 820px;
+      font-size: 3.7rem;
+    }
+
+    h2 {
+      font-size: 2.6rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    section {
+      scroll-margin-top: calc(var(--nav-height) + 18px);
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      color: var(--deep);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .section-intro {
+      max-width: 720px;
+      margin-top: 14px;
+      font-size: 1.05rem;
+    }
+
+    .section-padding {
+      padding: 92px 0;
+    }
+
+    .section-band {
+      background: var(--soft);
+    }
+
+    .section-green {
+      background: var(--soft-2);
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .two-col {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .three-col {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      height: 100%;
+      background: var(--paper);
+      border: 1px solid rgba(222, 216, 205, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      padding: 28px;
+    }
+
+    .card p {
+      margin-top: 10px;
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #62420d;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid transparent;
+      border-radius: var(--radius);
+      padding: 12px 20px;
+      font-weight: 800;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, color 180ms ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(18, 61, 74, 0.18);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #19140b;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: #c79743;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.72);
+      color: #fff;
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background: #fff;
+      color: var(--deep-2);
+    }
+
+    .btn-quiet {
+      background: var(--deep);
+      color: #fff;
+    }
+
+    .btn-outline {
+      border-color: var(--deep);
+      color: var(--deep);
+      background: transparent;
+    }
+
+    .btn-outline:hover,
+    .btn-outline:focus-visible {
+      background: var(--deep);
+      color: #fff;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -80px;
+      left: 16px;
+      z-index: 1000;
+      background: var(--gold);
+      color: #141414;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      font-weight: 800;
+      transition: top 180ms ease;
+    }
+
+    .skip-link:focus {
+      top: 14px;
+    }
+
+    /* Header and navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      min-height: var(--nav-height);
+      background: rgba(251, 250, 247, 0.94);
+      border-bottom: 1px solid rgba(222, 216, 205, 0.78);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-wrap {
+      display: flex;
+      min-height: var(--nav-height);
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 240px;
+      font-weight: 900;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: var(--radius);
+      background: var(--deep);
+      color: var(--gold-soft);
+      font-family: "Lora", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .brand-text {
+      display: grid;
+      line-height: 1.15;
+    }
+
+    .brand-text span:first-child {
+      color: var(--ink);
+    }
+
+    .brand-text span:last-child {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-menu a {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius);
+      padding: 10px 11px;
+      color: #34404b;
+      font-size: 0.94rem;
+      font-weight: 800;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a:focus-visible {
+      background: var(--soft);
+      color: var(--deep);
+      outline: none;
+    }
+
+    .nav-menu .nav-cta {
+      margin-left: 6px;
+      background: var(--deep);
+      color: #fff;
+    }
+
+    .nav-menu .nav-cta:hover,
+    .nav-menu .nav-cta:focus-visible {
+      background: var(--deep-2);
+      color: #fff;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: currentColor;
+      transition: transform 180ms ease, opacity 180ms ease;
+      content: "";
+    }
+
+    .menu-toggle span::before {
+      transform: translateY(-7px);
+    }
+
+    .menu-toggle span::after {
+      transform: translateY(5px);
+    }
+
+    .menu-toggle[aria-expanded="true"] span {
+      transform: rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span::before {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span::after {
+      transform: translateY(-2px) rotate(-90deg);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 74vh;
+      align-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(15, 47, 57, 0.9), rgba(18, 61, 74, 0.62) 56%, rgba(18, 61, 74, 0.18)),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px 12px),
+        linear-gradient(135deg, #405c61, #b7c8c2 58%, #e8dfcf);
+      color: #fff;
+    }
+
+    .hero::after {
+      position: absolute;
+      right: 34px;
+      bottom: 26px;
+      content: "Church gathering photo";
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      border-radius: var(--radius);
+      background: rgba(15, 47, 57, 0.58);
+      color: rgba(255, 255, 255, 0.9);
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+      padding: 82px 0 98px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      color: var(--gold-soft);
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--gold-soft);
+    }
+
+    .hero h1 {
+      color: #fff;
+      text-wrap: balance;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 22px 0 30px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.16rem;
+    }
+
+    .quick-info {
+      position: relative;
+      z-index: 2;
+      margin-top: -54px;
+    }
+
+    .quick-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      background: var(--paper);
+      border: 1px solid rgba(222, 216, 205, 0.92);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .quick-item {
+      min-height: 118px;
+      border-radius: var(--radius);
+      background: #fbfaf7;
+      padding: 22px;
+    }
+
+    .quick-item strong {
+      display: block;
+      color: var(--deep);
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .quick-item span {
+      display: block;
+      margin-top: 6px;
+      color: var(--ink);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .quick-item small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Photo placeholders */
+    .photo-placeholder {
+      position: relative;
+      display: grid;
+      min-height: 360px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid #d6d0c5;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(18, 61, 74, 0.86), rgba(184, 137, 50, 0.42)),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.15) 0 2px, transparent 2px 18px),
+        #d8ded9;
+      box-shadow: var(--shadow-soft);
+      color: #fff;
+      text-align: center;
+    }
+
+    .photo-placeholder::before {
+      position: absolute;
+      inset: 18px;
+      border: 1px dashed rgba(255, 255, 255, 0.54);
+      border-radius: var(--radius);
+      content: "";
+    }
+
+    .photo-placeholder span {
+      position: relative;
+      z-index: 1;
+      max-width: 260px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      background: rgba(15, 47, 57, 0.66);
+      font-weight: 900;
+    }
+
+    .photo-placeholder.small {
+      min-height: 220px;
+      box-shadow: none;
+    }
+
+    .photo-placeholder.light {
+      background:
+        linear-gradient(135deg, rgba(238, 245, 243, 0.92), rgba(240, 223, 189, 0.92)),
+        repeating-linear-gradient(45deg, rgba(18, 61, 74, 0.1) 0 2px, transparent 2px 18px),
+        #efe9de;
+      color: var(--deep);
+    }
+
+    .photo-placeholder.light span {
+      background: #ffffff;
+      color: var(--deep);
+    }
+
+    /* Home sections */
+    .expect-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .expect-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .check {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--deep);
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .connect-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .connect-card::before {
+      display: block;
+      width: 48px;
+      height: 4px;
+      margin-bottom: 22px;
+      background: var(--gold);
+      content: "";
+    }
+
+    .cta {
+      background: var(--deep-2);
+      color: #fff;
+    }
+
+    .cta h2,
+    .cta p {
+      color: #fff;
+    }
+
+    .cta p {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .cta-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .cta-box {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 26px;
+    }
+
+    .cta-box strong {
+      display: block;
+      color: var(--gold-soft);
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .cta-box a {
+      display: block;
+      margin-top: 8px;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    /* About and values */
+    .value-list {
+      display: grid;
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .value-item {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .value-number {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      place-items: center;
+      border: 1px solid var(--gold-soft);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--gold);
+      font-family: "Lora", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .pastor-card {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    /* Visit */
+    .visit-details {
+      align-items: start;
+    }
+
+    .detail-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+
+    .detail-row strong {
+      color: var(--deep);
+    }
+
+    .map-placeholder {
+      display: grid;
+      min-height: 390px;
+      place-items: center;
+      border: 1px solid #cfc8ba;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(90deg, rgba(18, 61, 74, 0.08) 1px, transparent 1px),
+        linear-gradient(rgba(18, 61, 74, 0.08) 1px, transparent 1px),
+        #f7f2e9;
+      background-size: 36px 36px;
+      color: var(--deep);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .map-placeholder strong {
+      display: block;
+      font-size: 1.2rem;
+    }
+
+    .map-placeholder span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+    }
+
+    /* Media and events */
+    .media-layout {
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+      align-items: start;
+    }
+
+    .video-placeholder {
+      display: grid;
+      min-height: 380px;
+      place-items: center;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(rgba(15, 47, 57, 0.72), rgba(15, 47, 57, 0.72)),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 13px),
+        #526b70;
+      color: #fff;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .video-placeholder strong {
+      display: block;
+      font-size: 1.3rem;
+    }
+
+    .video-placeholder span {
+      display: block;
+      max-width: 360px;
+      margin-top: 8px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .message-list,
+    .event-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .message-item,
+    .event-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .message-item strong,
+    .event-card strong {
+      display: block;
+      color: var(--ink);
+      font-size: 1.02rem;
+    }
+
+    .message-item span,
+    .event-card span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .event-card {
+      display: grid;
+      grid-template-columns: 86px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .event-date {
+      display: grid;
+      min-height: 86px;
+      place-items: center;
+      border-radius: var(--radius);
+      background: var(--deep);
+      color: #fff;
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .event-date span {
+      margin: 0;
+      color: var(--gold-soft);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    /* Contact */
+    .contact-layout {
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      align-items: start;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid #cfc8ba;
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      padding: 13px 14px;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--deep);
+      outline: 3px solid rgba(18, 61, 74, 0.16);
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 16px;
+    }
+
+    .info-link {
+      display: block;
+      color: var(--deep);
+      font-weight: 900;
+      word-break: break-word;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border: 1px solid var(--deep);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      color: var(--deep);
+      font-weight: 900;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .social-link:hover,
+    .social-link:focus-visible {
+      background: var(--deep);
+      color: #fff;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #192027;
+      color: #fff;
+      padding: 54px 0 26px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr 0.9fr 0.9fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .site-footer h2,
+    .site-footer h3,
+    .site-footer p,
+    .site-footer a {
+      color: #fff;
+    }
+
+    .site-footer p,
+    .footer-list a,
+    .footer-list span {
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    .footer-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .footer-list a:hover,
+    .footer-list a:focus-visible {
+      color: var(--gold-soft);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 38px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 22px;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 0.9rem;
+    }
+
+    /* CSS-only entrance animations */
+    .reveal {
+      animation: riseIn 720ms ease both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 1ms !important;
+      }
+    }
+
+    @media (max-width: 1040px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-menu {
+        position: absolute;
+        top: var(--nav-height);
+        right: 20px;
+        left: 20px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--paper);
+        box-shadow: var(--shadow);
+        padding: 10px;
+      }
+
+      .nav-menu.is-open {
+        display: flex;
+      }
+
+      .nav-menu a {
+        justify-content: center;
+        padding: 13px;
+      }
+
+      .nav-menu .nav-cta {
+        margin-left: 0;
+      }
+
+      .quick-info-grid,
+      .three-col,
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .two-col,
+      .cta-inner,
+      .media-layout,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .pastor-card {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 3rem;
+      }
+
+      h2 {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --nav-height: 70px;
+      }
+
+      body {
+        font-size: 15px;
+      }
+
+      .container {
+        width: min(100% - 28px, var(--max));
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .brand-text span:first-child {
+        max-width: 190px;
+      }
+
+      h1 {
+        font-size: 2.35rem;
+      }
+
+      h2 {
+        font-size: 1.9rem;
+      }
+
+      .section-padding {
+        padding: 68px 0;
+      }
+
+      .hero {
+        min-height: 76vh;
+      }
+
+      .hero-content {
+        padding: 62px 0 106px;
+      }
+
+      .hero::after {
+        right: 14px;
+        bottom: 18px;
+      }
+
+      .quick-info {
+        margin-top: -38px;
+      }
+
+      .quick-info-grid,
+      .three-col,
+      .footer-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-item {
+        min-height: auto;
+      }
+
+      .detail-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .event-card {
+        grid-template-columns: 72px 1fr;
+        gap: 14px;
+      }
+
+      .event-date {
+        min-height: 72px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- =========================================================
+       Sticky Header
+       Update navigation labels or section links here.
+       ========================================================= -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Grace Life Community Church home">
+        <span class="brand-mark" aria-hidden="true">GL</span>
+        <span class="brand-text">
+          <span>Grace Life Community Church</span>
+          <span>Edgewood, Maryland</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false">
+        <span aria-hidden="true"></span>
+      </button>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#visit">Visit Us</a></li>
+          <li><a href="#ministries">Ministries</a></li>
+          <li><a href="#media">Sermons</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="nav-cta" href="#visit">Plan Your Visit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- =========================================================
+         Home / Hero
+         Replace the hero background with a real church photo later.
+         ========================================================= -->
+    <section class="hero" id="home" aria-label="Welcome">
+      <div class="container hero-content">
+        <div class="hero-kicker">A local church family in Edgewood</div>
+        <h1>Come grow in the grace and love of Jesus Christ.</h1>
+        <p>
+          Grace Life Community Church exists to share the love and grace of Jesus Christ and to help people grow and
+          mature in their faith and relationship with Him. Whether you are new to church or looking for a church home,
+          you are welcome here.
+        </p>
+        <div class="button-row">
+          <a class="btn btn-primary" href="#visit">Plan Your Visit</a>
+          <a class="btn btn-secondary" href="#media">Watch/Connect</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="quick-info" aria-label="Service times and location">
+      <div class="container">
+        <div class="quick-info-grid">
+          <div class="quick-item">
+            <strong>Sunday Worship</strong>
+            <span>11:00 AM</span>
+            <small>Gather for worship, the Word, and prayer.</small>
+          </div>
+          <div class="quick-item">
+            <strong>Thursday Thrive</strong>
+            <span>7:00 PM</span>
+            <small>Midweek encouragement for growing disciples.</small>
+          </div>
+          <div class="quick-item">
+            <strong>Location</strong>
+            <span>2104 Trimble Road</span>
+            <small>Edgewood, MD 21040</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         Home / About Preview
+         ========================================================= -->
+    <section class="section-padding reveal">
+      <div class="container grid two-col">
+        <div>
+          <span class="eyebrow">About Grace Life</span>
+          <h2>A church shaped by the gospel, prayer, and community.</h2>
+          <p class="section-intro">
+            We are a family-friendly congregation in Edgewood seeking to love God, love people, and walk faithfully with
+            Jesus in everyday life. Our hope is simple: that every person who comes through our doors would encounter the
+            grace of Christ and find room to grow.
+          </p>
+          <div class="button-row" style="margin-top: 28px;">
+            <a class="btn btn-quiet" href="#about">Learn More</a>
+            <a class="btn btn-outline" href="#contact">Ask a Question</a>
+          </div>
+        </div>
+
+        <div class="photo-placeholder" role="img" aria-label="Placeholder for a worship photo">
+          <span>Worship photo</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Home / What to Expect
+         ========================================================= -->
+    <section class="section-padding section-band reveal">
+      <div class="container grid two-col">
+        <div class="photo-placeholder light" role="img" aria-label="Placeholder for families and children ministry photo">
+          <span>Families/children ministry photo</span>
+        </div>
+
+        <div>
+          <span class="eyebrow">What to Expect</span>
+          <h2>A warm welcome, biblical worship, and room for your family.</h2>
+          <p class="section-intro">
+            Visiting a church can feel like a big step. We want you to feel at ease from the moment you arrive.
+          </p>
+
+          <div class="expect-list">
+            <div class="expect-item">
+              <span class="check" aria-hidden="true">✓</span>
+              <div>
+                <h3>Christ-centered worship</h3>
+                <p>Singing, prayer, Scripture, and preaching that points us to Jesus.</p>
+              </div>
+            </div>
+            <div class="expect-item">
+              <span class="check" aria-hidden="true">✓</span>
+              <div>
+                <h3>A friendly local church family</h3>
+                <p>People from Edgewood and surrounding communities learning to follow Christ together.</p>
+              </div>
+            </div>
+            <div class="expect-item">
+              <span class="check" aria-hidden="true">✓</span>
+              <div>
+                <h3>Come as you are</h3>
+                <p>You will see a mix of casual and dressier clothing. You are welcome either way.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Home / Get Connected
+         ========================================================= -->
+    <section class="section-padding reveal">
+      <div class="container">
+        <span class="eyebrow">Get Connected</span>
+        <h2>Take your next step with Grace Life.</h2>
+        <p class="section-intro">
+          Church is more than a Sunday service. We want to help you find friendship, care, and a place to serve.
+        </p>
+
+        <div class="grid three-col" style="margin-top: 34px;">
+          <article class="card connect-card">
+            <h3>Plan a Visit</h3>
+            <p>Let us know you are coming, ask a question, or learn what Sunday morning is like.</p>
+          </article>
+          <article class="card connect-card">
+            <h3>Join a Study</h3>
+            <p>Grow in Scripture and encouragement through Thursday Thrive and future Bible study opportunities.</p>
+          </article>
+          <article class="card connect-card">
+            <h3>Share a Prayer Request</h3>
+            <p>We would be honored to pray with you and care for your family in the name of Jesus.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         About Page Section
+         ========================================================= -->
+    <section class="section-padding section-green reveal" id="about">
+      <div class="container">
+        <span class="eyebrow">About</span>
+        <h2>Our mission is to share the love and grace of Jesus Christ.</h2>
+        <p class="section-intro">
+          Grace Life Community Church exists to help people grow and mature in their faith and relationship with Him.
+          We want our life together to be biblical, humble, joyful, and rooted in the good news of Jesus.
+        </p>
+
+        <div class="grid two-col" style="margin-top: 42px;">
+          <div class="card">
+            <span class="card-tag">Mission & Vision</span>
+            <h3>Grace received. Grace shared.</h3>
+            <p>
+              We gather to worship the Lord, grow through His Word, encourage one another in faith, and serve our
+              neighbors with compassion. Our vision is to see people in Edgewood and beyond transformed by the grace of
+              God and equipped to follow Jesus in daily life.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="card-tag">Church Identity</span>
+            <h3>A simple, trustworthy church home.</h3>
+            <p>
+              We are a local congregation where families, singles, longtime believers, and people exploring faith can
+              gather around Scripture, prayer, fellowship, and the hope of the gospel.
+            </p>
+          </div>
+        </div>
+
+        <div class="value-list" aria-label="Church values">
+          <div class="value-item">
+            <div class="value-number">1</div>
+            <div>
+              <h3>Biblical faith</h3>
+              <p>We seek to be shaped by the Word of God and centered on the person and work of Jesus Christ.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-number">2</div>
+            <div>
+              <h3>Grace-filled community</h3>
+              <p>We welcome one another with patience, kindness, and the love we have first received from Christ.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-number">3</div>
+            <div>
+              <h3>Faithful witness</h3>
+              <p>We want our neighbors to know the goodness of Jesus through our words, service, and everyday care.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card pastor-card" style="margin-top: 42px;">
+          <div class="photo-placeholder small" role="img" aria-label="Placeholder for a pastor photo">
+            <span>Pastor photo</span>
+          </div>
+          <div>
+            <span class="card-tag">Pastor</span>
+            <h3>Pastor James Bryson</h3>
+            <p>
+              Pastor James Bryson serves Grace Life Community Church with a heart for Scripture, discipleship, and
+              helping people know the grace of Christ. Add a short personal biography, family note, testimony, or ministry
+              background here.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Visit Us Page Section
+         ========================================================= -->
+    <section class="section-padding reveal" id="visit">
+      <div class="container">
+        <span class="eyebrow">Visit Us</span>
+        <h2>We would love to welcome you this week.</h2>
+        <p class="section-intro">
+          Join us for Sunday Worship at 11:00 AM or Thursday Thrive at 7:00 PM. Bring your family, bring your questions,
+          and come ready to hear from God’s Word.
+        </p>
+
+        <div class="grid two-col visit-details" style="margin-top: 38px;">
+          <div class="card">
+            <h3>Service Times & Address</h3>
+            <div class="detail-list">
+              <div class="detail-row">
+                <strong>Sunday</strong>
+                <span>Worship Service at 11:00 AM</span>
+              </div>
+              <div class="detail-row">
+                <strong>Thursday</strong>
+                <span>Thursday Thrive at 7:00 PM</span>
+              </div>
+              <div class="detail-row">
+                <strong>Address</strong>
+                <span>2104 Trimble Road, Edgewood, MD 21040</span>
+              </div>
+              <div class="detail-row">
+                <strong>Phone</strong>
+                <span><a class="info-link" href="tel:+14438901455">(443) 890-1455</a></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-placeholder" role="img" aria-label="Map placeholder for Grace Life Community Church">
+            <div>
+              <strong>Map placeholder</strong>
+              <span>Add an embedded Google Map for 2104 Trimble Road, Edgewood, MD 21040.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid three-col" style="margin-top: 24px;">
+          <article class="card">
+            <h3>Parking & Arrival</h3>
+            <p>Plan to arrive a few minutes early so you can settle in. Add specific parking notes or entrance details here.</p>
+          </article>
+          <article class="card">
+            <h3>What to Wear</h3>
+            <p>Come in what feels comfortable. You will find people dressed casually and others dressed up for worship.</p>
+          </article>
+          <article class="card">
+            <h3>Children & Families</h3>
+            <p>Families are welcome in worship. Add details about nursery, children’s classes, or check-in when available.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Ministries Page Section
+         ========================================================= -->
+    <section class="section-padding section-band reveal" id="ministries">
+      <div class="container">
+        <span class="eyebrow">Ministries</span>
+        <h2>Growing together in every season of life.</h2>
+        <p class="section-intro">
+          Add current ministry leaders, meeting times, and registration links as your church calendar develops.
+        </p>
+
+        <div class="grid three-col" style="margin-top: 34px;">
+          <article class="card">
+            <span class="card-tag">Kids</span>
+            <h3>Grace Life Kids</h3>
+            <p>A welcoming place for children to learn about Jesus in age-appropriate ways.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Youth</span>
+            <h3>Youth Ministry</h3>
+            <p>Helping students build faith, friendship, and a biblical foundation for life.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Men</span>
+            <h3>Men’s Ministry</h3>
+            <p>Encouraging men to follow Christ faithfully at home, at work, and in the community.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Women</span>
+            <h3>Women’s Ministry</h3>
+            <p>Creating space for prayer, discipleship, friendship, and encouragement in the Word.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Study</span>
+            <h3>Bible Study</h3>
+            <p>Growing in Scripture together through teaching, conversation, and prayer.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Serve</span>
+            <h3>Outreach</h3>
+            <p>Sharing the love of Christ with neighbors in Edgewood and surrounding communities.</p>
+          </article>
+        </div>
+
+        <div class="photo-placeholder light" style="margin-top: 34px;" role="img" aria-label="Placeholder for community fellowship photo">
+          <span>Community fellowship photo</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Sermons / Media Page Section
+         Replace placeholders with YouTube, Facebook, or livestream embeds.
+         ========================================================= -->
+    <section class="section-padding reveal" id="media">
+      <div class="container">
+        <span class="eyebrow">Sermons / Media</span>
+        <h2>Listen, watch, and stay encouraged.</h2>
+        <p class="section-intro">
+          Add your latest sermon video, livestream, Facebook video, or audio messages here.
+        </p>
+
+        <div class="grid media-layout" style="margin-top: 36px;">
+          <div>
+            <div class="video-placeholder" role="img" aria-label="Featured sermon video placeholder">
+              <div>
+                <strong>Featured sermon/video embed</strong>
+                <span>Replace this box with a YouTube, Vimeo, or Facebook video embed.</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="message-list" aria-label="Recent messages">
+            <article class="message-item">
+              <strong>Recent Message Title</strong>
+              <span>Scripture passage • Speaker name • Date</span>
+            </article>
+            <article class="message-item">
+              <strong>Recent Message Title</strong>
+              <span>Scripture passage • Speaker name • Date</span>
+            </article>
+            <article class="message-item">
+              <strong>Recent Message Title</strong>
+              <span>Scripture passage • Speaker name • Date</span>
+            </article>
+            <a class="btn btn-outline" href="https://www.facebook.com/GLCCEdgewood/" target="_blank" rel="noopener">Connect on Facebook</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Events Page Section
+         Duplicate event cards for future events.
+         ========================================================= -->
+    <section class="section-padding section-green reveal" id="events">
+      <div class="container">
+        <span class="eyebrow">Events</span>
+        <h2>Life together at Grace Life.</h2>
+        <p class="section-intro">
+          Use this section for upcoming gatherings, community outreach, special services, Bible studies, and church family
+          meals.
+        </p>
+
+        <div class="grid three-col" style="margin-top: 34px;">
+          <article class="event-card">
+            <div class="event-date">
+              <div>
+                <span>Sun</span>
+                <div>11</div>
+              </div>
+            </div>
+            <div>
+              <strong>Sunday Worship</strong>
+              <span>Every Sunday at 11:00 AM. Worship, Scripture, prayer, and fellowship.</span>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="event-date">
+              <div>
+                <span>Thu</span>
+                <div>7</div>
+              </div>
+            </div>
+            <div>
+              <strong>Thursday Thrive</strong>
+              <span>Every Thursday at 7:00 PM. Midweek growth and encouragement.</span>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <div class="event-date">
+              <div>
+                <span>Add</span>
+                <div>+</div>
+              </div>
+            </div>
+            <div>
+              <strong>Community Event</strong>
+              <span>Add your next outreach, fellowship meal, children’s event, or special service here.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Call to Action
+         ========================================================= -->
+    <section class="section-padding cta reveal" aria-label="Prayer and visiting call to action">
+      <div class="container cta-inner">
+        <div>
+          <span class="eyebrow" style="color: var(--gold-soft);">Need prayer or planning a visit?</span>
+          <h2>We would be glad to hear from you.</h2>
+          <p class="section-intro">
+            Whether you have a prayer request, a question about Sunday, or a desire to get connected, reach out anytime.
+            You do not have to take the next step alone.
+          </p>
+        </div>
+        <div class="cta-box">
+          <strong>Contact Grace Life</strong>
+          <a href="tel:+14438901455">(443) 890-1455</a>
+          <a href="mailto:gracelifecc.edgewood@gmail.com">gracelifecc.edgewood@gmail.com</a>
+          <div class="button-row" style="margin-top: 20px;">
+            <a class="btn btn-primary" href="#contact">Send a Message</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Contact Page Section
+         This form is visual only until connected to a form service.
+         ========================================================= -->
+    <section class="section-padding reveal" id="contact">
+      <div class="container">
+        <span class="eyebrow">Contact</span>
+        <h2>Send a note, ask a question, or share a prayer request.</h2>
+        <p class="section-intro">
+          This form layout is ready to connect to your website builder, email service, or form provider.
+        </p>
+
+        <div class="grid contact-layout" style="margin-top: 36px;">
+          <form class="card contact-form" action="#" method="post" data-contact-form>
+            <div class="form-row">
+              <label>
+                First Name
+                <input type="text" name="first-name" autocomplete="given-name" placeholder="Your first name" />
+              </label>
+              <label>
+                Last Name
+                <input type="text" name="last-name" autocomplete="family-name" placeholder="Your last name" />
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                Email
+                <input type="email" name="email" autocomplete="email" placeholder="you@example.com" />
+              </label>
+              <label>
+                Phone
+                <input type="tel" name="phone" autocomplete="tel" placeholder="(443) 000-0000" />
+              </label>
+            </div>
+
+            <label>
+              I’m reaching out about
+              <select name="topic">
+                <option>Planning a visit</option>
+                <option>Prayer request</option>
+                <option>Ministries</option>
+                <option>Sermons / media</option>
+                <option>General question</option>
+              </select>
+            </label>
+
+            <label>
+              Message
+              <textarea name="message" placeholder="How can we pray for you or help you get connected?"></textarea>
+            </label>
+
+            <button class="btn btn-quiet" type="submit">Submit Message</button>
+            <p id="form-status" role="status" aria-live="polite" style="font-size: 0.9rem;">
+              Note: connect this form to your preferred form provider before publishing.
+            </p>
+          </form>
+
+          <aside class="contact-info">
+            <div class="card">
+              <h3>Grace Life Community Church</h3>
+              <p>2104 Trimble Road<br />Edgewood, MD 21040</p>
+            </div>
+            <div class="card">
+              <h3>Call or Email</h3>
+              <a class="info-link" href="tel:+14438901455">(443) 890-1455</a>
+              <a class="info-link" href="mailto:gracelifecc.edgewood@gmail.com">gracelifecc.edgewood@gmail.com</a>
+            </div>
+            <div class="card">
+              <h3>Social</h3>
+              <p>Follow along for updates, encouragement, and church family moments.</p>
+              <div style="margin-top: 16px;">
+                <a class="social-link" href="https://www.facebook.com/GLCCEdgewood/" target="_blank" rel="noopener">
+                  Facebook
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       Footer
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 style="font-size: 1.7rem;">Grace Life Community Church</h2>
+          <p style="margin-top: 12px;">
+            Sharing the love and grace of Jesus Christ in Edgewood, Maryland.
+          </p>
+        </div>
+
+        <div>
+          <h3>Visit</h3>
+          <div class="footer-list">
+            <span>2104 Trimble Road</span>
+            <span>Edgewood, MD 21040</span>
+            <a href="#visit">Plan Your Visit</a>
+          </div>
+        </div>
+
+        <div>
+          <h3>Gatherings</h3>
+          <div class="footer-list">
+            <span>Sunday Worship: 11:00 AM</span>
+            <span>Thursday Thrive: 7:00 PM</span>
+          </div>
+        </div>
+
+        <div>
+          <h3>Connect</h3>
+          <div class="footer-list">
+            <a href="tel:+14438901455">(443) 890-1455</a>
+            <a href="mailto:gracelifecc.edgewood@gmail.com">Email the church</a>
+            <a href="https://www.facebook.com/GLCCEdgewood/" target="_blank" rel="noopener">Facebook</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> Grace Life Community Church. All rights reserved.</span>
+        <span>Made for ministry in Edgewood, Maryland.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       Mobile menu and small interactive enhancements
+       ========================================================= */
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navMenu = document.querySelector("#nav-menu");
+    const navLinks = document.querySelectorAll("#nav-menu a");
+    const contactForm = document.querySelector("[data-contact-form]");
+    const formStatus = document.querySelector("#form-status");
+    const year = document.querySelector("#year");
+
+    year.textContent = new Date().getFullYear();
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+      navMenu.classList.toggle("is-open", !isOpen);
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open menu");
+        navMenu.classList.remove("is-open");
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open menu");
+        navMenu.classList.remove("is-open");
+      }
+    });
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      formStatus.textContent = "Thank you for reaching out. Connect this form to your provider to send messages.";
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+GPT-5.4
+
+High
